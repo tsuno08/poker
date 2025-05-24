@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poker Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-table">
+        <div id="community-cards">
+            <div class="card-placeholder"></div>
+            <div class="card-placeholder"></div>
+            <div class="card-placeholder"></div>
+            <div class="card-placeholder"></div>
+            <div class="card-placeholder"></div>
+        </div>
+
+        <div class="player-area" id="player1">
+            <h2 class="player-name">Player 1</h2>
+            <p class="chip-count">Chips: 1000</p>
+            <div class="player-cards">
+                <div class="card-placeholder"></div>
+                <div class="card-placeholder"></div>
+            </div>
+        </div>
+
+        <div class="player-area" id="player2">
+            <h2 class="player-name">Player 2</h2>
+            <p class="chip-count">Chips: 1000</p>
+            <div class="player-cards">
+                <div class="card-placeholder"></div>
+                <div class="card-placeholder"></div>
+            </div>
+        </div>
+
+        <div id="game-controls">
+            <div id="pot-area">
+                Pot: <span id="pot-amount">0</span>
+            </div>
+            <input type="number" id="bet-amount" placeholder="Bet Amount">
+            <button id="btn-bet">Bet</button>
+            <button id="btn-check">Check</button>
+            <button id="btn-fold">Fold</button>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

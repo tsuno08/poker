@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Poker Logic Tests</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { text-align: center; }
+        .test-results { margin-top: 20px; border: 1px solid #ccc; padding: 10px; }
+        .test-case { margin-bottom: 5px; padding: 5px; border-bottom: 1px solid #eee; }
+        .test-case.passed { background-color: #e6ffe6; }
+        .test-case.failed { background-color: #ffe6e6; }
+        .test-case .message { font-weight: bold; }
+        .summary { margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Poker Game Logic Unit Tests</h1>
+    <div class="test-results" id="testResults">
+        <p>Running tests...</p>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="poker_logic_tests.js"></script>
+    <script>
+        // Simple Test Runner Logic
+        const testResultsContainer = document.getElementById('testResults');
+        let testsPassed = 0;
+        let testsFailed = 0;
+        let testMessages = [];
+
+        function assert(condition, message) {
+            if (!condition) {
+                throw new Error(message || "Assertion failed");
+            }
+        }
+
+        function assertEquals(actual, expected, message) {
+            if (actual !== expected) {
+                throw new Error(`${message || "Assertion failed"}: Expected "${expected}", but got "${actual}"`);
+            }
+        }
+         function assertDeepEquals(actual, expected, message) {
+            // Basic deep equals for simple objects and arrays of objects/primitives
+            // Not exhaustive, but good enough for card arrays
+            if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+                 throw new Error(`${message || "Assertion failed"}: Expected ${JSON.stringify(expected)}, but got ${JSON.stringify(actual)}`);
+            }
+        }
+
+
+        function test(testName, testFn) {
+            try {
+                testFn();
+                testMessages.push({ name: testName, status: 'passed', message: 'OK' });
+                testsPassed++;
+            } catch (e) {
+                testMessages.push({ name: testName, status: 'failed', message: e.message });
+                testsFailed++;
+                console.error(`Test Failed: ${testName}`, e);
+            }
+        }
+
+        function runTests(allTests) {
+            testResultsContainer.innerHTML = ''; // Clear "Running tests..."
+            for (const testName in allTests) {
+                if (typeof allTests[testName] === 'function') {
+                    test(testName, allTests[testName]);
+                }
+            }
+            renderSummary();
+        }
+
+        function renderSummary() {
+            testMessages.forEach(t => {
+                const div = document.createElement('div');
+                div.classList.add('test-case', t.status);
+                div.innerHTML = `<span class="message">${t.name}:</span> ${t.message}`;
+                testResultsContainer.appendChild(div);
+            });
+
+            const summaryDiv = document.createElement('div');
+            summaryDiv.classList.add('summary');
+            summaryDiv.textContent = `Tests Completed: ${testsPassed} Passed, ${testsFailed} Failed.`;
+            if (testsFailed > 0) {
+                summaryDiv.style.color = 'red';
+                console.error(`SUMMARY: ${testsPassed} Passed, ${testsFailed} Failed.`);
+            } else {
+                summaryDiv.style.color = 'green';
+                console.log(`SUMMARY: ${testsPassed} Passed, ${testsFailed} Failed. All tests green!`);
+            }
+            testResultsContainer.appendChild(summaryDiv);
+        }
+
+        // This will be called from poker_logic_tests.js after tests are defined
+        // e.g., document.addEventListener('DOMContentLoaded', () => runTests(PokerTests));
+    </script>
+</body>
+</html>
